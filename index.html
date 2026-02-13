@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Galentine?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f3d9dc, #e9d5db);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Floating Hearts */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  color: #ff6b9c;
+  opacity: 0.6;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  20% { opacity: 0.8; }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+/* Main Content */
+.container {
+  text-align: center;
+  z-index: 1;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 50px;
+  color: #3b1c24;
+  margin-bottom: 40px;
+}
+
+.buttons {
+  position: relative;
+  height: 150px;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  background: #ff6b9c;
+  color: white;
+  margin-right: 20px;
+}
+
+#noBtn {
+  background: #ffffff;
+  color: #3b1c24;
+  position: absolute;
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts-container"></div>
+
+<div class="container">
+  <h1>Will You Be My Galentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💕</button>
+    <button id="noBtn">NO 😢</button>
+  </div>
+</div>
+
+<script>
+const container = document.querySelector(".hearts-container");
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("floating-heart");
+  heart.innerHTML = "❤";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+
+  container.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 300);
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+let yesSize = 1;
+let noMoveCount = 0;
+
+function moveNoButton() {
+  const maxX = window.innerWidth - 120;
+  const maxY = window.innerHeight - 60;
+
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+
+  noMoveCount++;
+
+  // YES grows every time NO is tried
+  yesSize += 0.15;
+  yesBtn.style.transform = `scale(${yesSize})`;
+
+  // Allow at least 6 moves before hiding
+  if (noMoveCount >= 116) {
+    noBtn.style.display = "none";
+  }
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+// YES redirects to first page
+yesBtn.addEventListener("click", () => {
+  window.location.href = "galentine.html";
+});
+</script>
+
+
+</body>
+</html>
+
